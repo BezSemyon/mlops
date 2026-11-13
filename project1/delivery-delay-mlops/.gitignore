@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Datasets
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Trained models and artifacts
+/artifacts/*
+!/artifacts/.gitkeep
+/catboost_info/
+
+# MLflow
+/mlruns/
+mlflow.db*
+mlflow.db-*
+
+# Optuna and SQLite
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs and archives
+*.log
+*.zip
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

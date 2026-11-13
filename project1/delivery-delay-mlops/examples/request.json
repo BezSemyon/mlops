@@ -1,0 +1,23 @@
+{
+  "purchase_at": "2018-04-01T13:45:00",
+  "estimated_delivery_date": "2018-04-18",
+  "customer_state": "SP",
+  "customer_zip_prefix": 13010,
+  "items": [
+    {
+      "seller_id": "seller-1",
+      "seller_state": "RJ",
+      "seller_zip_prefix": 20040,
+      "price": 129.9,
+      "freight_value": 22.4,
+      "product_category_name": "electronics",
+      "product_weight_g": 850.0,
+      "product_length_cm": 25.0,
+      "product_height_cm": 10.0,
+      "product_width_cm": 20.0
+    }
+  ],
+  "payments": [
+    {"payment_type": "credit_card", "payment_installments": 2, "payment_value": 152.3}
+  ]
+}
