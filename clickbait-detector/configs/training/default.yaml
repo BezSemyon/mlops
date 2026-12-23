@@ -1,0 +1,23 @@
+max_epochs: 5
+batch_size: 128
+num_workers: 2
+learning_rate: 1.0e-3
+weight_decay: 0.01
+warmup_fraction: 0.1
+gradient_clip_val: 1.0
+
+# "auto" -> 16-mixed / bf16-mixed AMP on a CUDA GPU, 32-true on CPU.
+# Any Lightning value works too, e.g. training.precision=bf16-mixed
+precision: auto
+accelerator: auto
+devices: auto
+matmul_precision: high # enables TF32 tensor cores on Ampere+ GPUs
+log_every_n_steps: 20
+
+monitor_metric: val_f1
+monitor_mode: max
+checkpoint_dir: models/checkpoints
+checkpoint_name: best
+
+# Export the best checkpoint to ONNX right after training
+export_after_training: true

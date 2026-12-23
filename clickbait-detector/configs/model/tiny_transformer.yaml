@@ -1,0 +1,8 @@
+# Small transformer encoder trained from scratch.
+# Attention uses torch scaled_dot_product_attention (fused FlashAttention /
+# memory-efficient kernels on CUDA).
+embedding_dim: 128
+num_heads: 4
+num_layers: 2
+feedforward_dim: 256
+dropout: 0.1

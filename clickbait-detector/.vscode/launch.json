@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Проверить заголовок",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "clickbait_detector.commands",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["predict", "${input:headline}"],
+      "env": { "PYTHONUTF8": "1" }
+    },
+    {
+      "name": "Обучить модель на CPU и экспортировать в ONNX",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "clickbait_detector.commands",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "train",
+        "training.accelerator=cpu",
+        "training.num_workers=0",
+        "logging.tracking_uri=sqlite:///mlflow.db",
+        "logging.plots_dir=outputs/plots"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "OMP_NUM_THREADS": "6",
+        "MLFLOW_ENABLE_TELEMETRY": "false"
+      }
+    },
+    {
+      "name": "Оценить модель на тестовых данных",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "clickbait_detector.commands",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["infer"],
+      "env": { "PYTHONUTF8": "1" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "headline",
+      "type": "promptString",
+      "description": "Введите заголовок на английском языке",
+      "default": "You Won't Believe What These 17 Cats Did"
+    }
+  ]
+}

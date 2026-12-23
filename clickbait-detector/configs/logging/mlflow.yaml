@@ -1,0 +1,23 @@
+tracking_uri: http://127.0.0.1:8080
+# Used only when the server above is not reachable, so training never fails because of it
+fallback_tracking_uri: sqlite:///mlflow.db
+experiment_name: clickbait-detector
+run_name: null
+server_check_timeout_seconds: 3
+
+csv_dir: logs
+plots_dir: plots
+# plot file name -> title + metrics drawn on it (columns of Lightning's metrics.csv)
+plots:
+  loss:
+    title: Cross-entropy loss
+    metrics: [train_loss_epoch, val_loss]
+  accuracy:
+    title: Accuracy
+    metrics: [train_accuracy, val_accuracy]
+  f1_score:
+    title: Macro F1 score
+    metrics: [train_f1, val_f1]
+  roc_auc:
+    title: Validation ROC-AUC
+    metrics: [val_auroc]

@@ -1,0 +1,17 @@
+# Clickbait headlines (Chakraborty et al., "Stop Clickbait", ASONAM 2016).
+# One headline per line, one file per class. The index in class_names is the label.
+class_names:
+  - not_clickbait
+  - clickbait
+sources:
+  not_clickbait: https://raw.githubusercontent.com/bhargaviparanjape/clickbait/master/dataset/non_clickbait_data.gz
+  clickbait: https://raw.githubusercontent.com/bhargaviparanjape/clickbait/master/dataset/clickbait_data.gz
+raw_dir: data/raw
+download_timeout_seconds: 60
+
+# DVC remote that stores the raw data (defined in .dvc/config)
+dvc_remote: data-storage
+
+split:
+  val_fraction: 0.1
+  test_fraction: 0.1

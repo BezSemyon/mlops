@@ -1,0 +1,6 @@
+# Word-level tokenizer built on the training split only.
+token_pattern: "[a-z0-9']+"
+max_length: 32 # tokens per headline, including the leading <cls> token
+min_frequency: 2
+max_vocab_size: 20000
+vocab_path: models/vocab.json

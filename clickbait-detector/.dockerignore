@@ -1,0 +1,12 @@
+.venv
+.git
+data
+models
+outputs
+logs
+mlruns
+mlartifacts
+mlflow-server
+plots
+triton_server
+**/__pycache__

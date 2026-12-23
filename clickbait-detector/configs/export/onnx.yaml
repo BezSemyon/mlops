@@ -1,0 +1,15 @@
+onnx_path: models/clickbait_classifier.onnx
+opset_version: 18
+input_name: input_ids
+output_name: probabilities
+dynamic_batch_size: 64 # upper bound used for the example input of the exporter
+tolerance: 1.0e-4 # max |torch - onnxruntime| difference accepted by the check
+
+# Where the exported files are copied for Triton
+triton_repository: triton_server/model_repository
+triton_classifier_model: classifier
+triton_tokenizer_model: tokenizer
+
+# DVC remote that stores trained models (defined in .dvc/config)
+dvc_remote: models-storage
+models_dir: models

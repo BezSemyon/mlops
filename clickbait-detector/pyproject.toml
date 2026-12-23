@@ -1,0 +1,61 @@
+[project]
+name = "clickbait-detector"
+version = "0.1.0"
+description = "Tiny transformer that detects clickbait news headlines, served with Triton"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "dvc>=3.55",
+    "fire>=0.7",
+    "hydra-core>=1.3.2",
+    "lightning>=2.5",
+    "matplotlib>=3.9",
+    "mlflow>=2.19",
+    "numpy>=1.26",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "onnxscript>=0.5",
+    "requests>=2.32",
+    "torch>=2.5",
+    "torchmetrics>=1.6",
+    "tritonclient[http]>=2.50",
+]
+
+[project.scripts]
+clickbait = "clickbait_detector.commands:main"
+
+[dependency-groups]
+dev = ["pre-commit>=4.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["clickbait_detector"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+fix = true
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "N",   # pep8 naming
+    "UP",  # pyupgrade
+    "SIM", # simplify
+    "PTH", # use pathlib instead of os.path
+    "BLE", # no blind `except Exception`
+    "ERA", # no commented-out code
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["clickbait_detector"]
+
+[tool.ruff.format]
+quote-style = "double"

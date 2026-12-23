@@ -1,0 +1,13 @@
+# Single entry point for all commands. Every group below lives in its own folder.
+defaults:
+  - data: clickbait
+  - preprocessing: word_vocab
+  - model: tiny_transformer
+  - training: default
+  - logging: mlflow
+  - export: onnx
+  - infer: default
+  - serving: triton
+  - _self_
+
+seed: 42

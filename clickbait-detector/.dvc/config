@@ -1,0 +1,7 @@
+[core]
+    remote = data-storage
+    analytics = false
+['remote "data-storage"']
+    url = /tmp/dvc-storage/clickbait-detector/data
+['remote "models-storage"']
+    url = /tmp/dvc-storage/clickbait-detector/models

@@ -1,0 +1,56 @@
+# docker compose up -d mlflow        -> MLflow UI on http://127.0.0.1:8080
+# docker compose run --rm train      -> GPU training inside a container
+# docker compose up -d triton        -> Triton on :8000 (HTTP) / :8001 (gRPC) / :8002 (metrics)
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  mlflow:
+    build: .
+    image: clickbait-detector:latest
+    network_mode: host
+    volumes:
+      - ./mlflow-server:/mlflow
+    working_dir: /mlflow
+    entrypoint:
+      - mlflow
+      - server
+      - --host=127.0.0.1
+      - --port=8080
+      - --backend-store-uri=sqlite:////mlflow/mlflow.db
+      - --artifacts-destination=/mlflow/artifacts
+
+  train:
+    image: clickbait-detector:latest
+    build: .
+    <<: *gpu
+    network_mode: host # reaches MLflow on 127.0.0.1:8080
+    shm_size: 2g
+    volumes:
+      - .:/app
+      - /tmp/dvc-storage:/tmp/dvc-storage # local DVC remotes
+    command: ["train"]
+
+  triton:
+    image: nvcr.io/nvidia/tritonserver:${NGC_TAG:-24.10}-py3
+    <<: *gpu
+    shm_size: 1g
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    volumes:
+      - ./triton_server/model_repository:/models
+    command:
+      - tritonserver
+      - --model-repository=/models
+      - --model-control-mode=explicit
+      - --load-model=tokenizer
+      - --load-model=${CLASSIFIER_MODEL:-classifier}
+      - --load-model=${ENSEMBLE_MODEL:-clickbait}
