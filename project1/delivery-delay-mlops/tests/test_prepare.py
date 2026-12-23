@@ -59,7 +59,7 @@ def test_same_day_delivery_is_on_time_and_canceled_is_excluded(tmp_path):
     prepare(raw, out)
     result = pl.read_parquet(out / "orders_features.parquet")
     assert result.height == 2
-    assert dict(zip(result["order_id"], result["target"])) == {"a": 0, "b": 1}
+    assert dict(zip(result["order_id"], result["target"], strict=True)) == {"a": 0, "b": 1}
     assert pl.read_parquet(out / "geo_lookup.parquet").height == 1
     assert pl.read_parquet(out / "seller_history.parquet").height == 2
     assert "seller_late_rate_90d_max" in result.columns

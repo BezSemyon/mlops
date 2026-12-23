@@ -3,7 +3,8 @@
 import polars as pl
 
 from delivery_delay.seller_history import (
-    build_seller_history_features, create_seller_history,
+    build_seller_history_features,
+    create_seller_history,
 )
 
 

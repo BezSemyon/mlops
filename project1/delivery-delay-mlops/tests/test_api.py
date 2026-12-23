@@ -8,10 +8,10 @@ import polars as pl
 from catboost import CatBoostClassifier, Pool
 from fastapi.testclient import TestClient
 
-from delivery_delay.api import app, load_bundle
 from delivery_delay import __version__
-from delivery_delay.seller_history import empty_seller_history
+from delivery_delay.api import app, load_bundle
 from delivery_delay.features import CAT_FEATURES, FEATURES, NUM_FEATURES
+from delivery_delay.seller_history import empty_seller_history
 
 
 def test_api_loads_saved_catboost_and_validates_requests(tmp_path, monkeypatch):

@@ -10,7 +10,11 @@ import math
 
 import polars as pl
 
-from delivery_delay.seller_history import HISTORY_FEATURES, build_seller_history_features, empty_seller_history
+from delivery_delay.seller_history import (
+    HISTORY_FEATURES,
+    build_seller_history_features,
+    empty_seller_history,
+)
 
 CAT_FEATURES = ["customer_state", "primary_seller_state", "primary_product_category", "primary_payment_type"]
 NUM_FEATURES = [
